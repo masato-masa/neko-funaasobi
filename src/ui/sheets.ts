@@ -36,9 +36,9 @@ export function openHelpSheet(kinds = 'wseb'): void {
   openSheet(
     `<h2 class="sheet-title">遊びかた</h2>
      <ul class="help-list">
-       <li>まわりの <b>数字</b> = その 行・列の ふねの マスの 数。</li>
-       <li>ふねは <b>まっすぐ</b>。ななめも ふくめて、ほかの ふねに <b>ふれない</b>。</li>
-       <li>「ふね」と「みず」を 切りかえて、マスを タップ。<b>なぞる</b>と まとめて 塗れる。</li>
+       <li><b>数字</b> = その 行・列の ふねの マスの 数。</li>
+       <li>ふねは <b>まっすぐ</b>。ななめも ふくめて <b>ふれない</b>。</li>
+       <li>「ふね」「みず」を 切りかえて、<b>タップ</b>か <b>なぞる</b>。</li>
      </ul>
      ${demoSvg()}
      <div class="lg-grid" style="grid-template-columns:repeat(${items.length > 4 ? 3 : items.length}, minmax(0, 1fr))">${items.join('')}</div>

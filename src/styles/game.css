@@ -391,3 +391,12 @@
 .fl.over .fl-n {
   color: #d12f3a;
 }
+
+@media (max-height: 640px) {
+  .demo {
+    width: 84px;
+  }
+  .lg-grid {
+    gap: 4px 4px;
+  }
+}
