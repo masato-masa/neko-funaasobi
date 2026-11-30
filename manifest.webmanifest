@@ -1,0 +1,35 @@
+{
+  "name": "ねこのふなあそび",
+  "short_name": "ふなあそび",
+  "start_url": "/neko-funaasobi/",
+  "scope": "/neko-funaasobi/",
+  "display": "standalone",
+  "background_color": "#f6f5ef",
+  "theme_color": "#f6f5ef",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/neko-funaasobi/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/neko-funaasobi/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/neko-funaasobi/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/neko-funaasobi/",
+  "description": "行と列の数字をたよりに、猫のふねを海に並べるパズル。手筋が順に登場。全 40 面。",
+  "lang": "ja",
+  "categories": [
+    "games",
+    "puzzle"
+  ]
+}
