@@ -2,9 +2,9 @@
 //   タップ: 動きが TAP_PX 以内で 何も 塗って いなければ、触って いる あいだの 重心の マスを 切りかえる（境界の すぐ 近くは えらばない）。
 //   ドラッグ: DRAG_PX 以上 動いたら 塗りはじめる。はじめの 向き（たて か よこ）に 線を 固定して、横ぶれで となりの 行に はみださない。
 //     イベントの 間の マスは 補間して 塗りのこしを なくす。はじめに 触った マスが すでに 今の ブラシと 同じなら「消す」、ちがえば「塗る」。
-// ?naive を つけると 最初の 素朴な 方式（触った 瞬間に 切りかえ・ドラッグは 指の 下の マスを そのまま 塗る）。測定の「前」。
+// ?old は FA-2 前の 方式（測定の「前」）。?naive を つけると 最初の 素朴な 方式（触った 瞬間に 切りかえ・ドラッグは 指の 下の マスを そのまま 塗る）。測定の「前」。
 const q = typeof location === 'undefined' ? '' : location.search;
-export const MODE: 'naive' | 'new' = /[?&]naive\b/.test(q) ? 'naive' : 'new';
+export const MODE: 'naive' | 'old' | 'new' = /[?&]naive\b/.test(q) ? 'naive' : /[?&]old\b/.test(q) ? 'old' : 'new';
 
 export interface Tune {
   DRAG_PX: number; // これ以上 動いたら ドラッグ
@@ -16,7 +16,8 @@ export interface Tune {
 }
 export const TUNES: Record<string, Tune> = {
   naive: { DRAG_PX: 0, TAP_PX: 7, LOCK: false, CENTROID: false, DEAD: 0, IMMEDIATE: true },
-  new: { DRAG_PX: 18, TAP_PX: 24, LOCK: true, CENTROID: true, DEAD: 0.06, IMMEDIATE: false },
+  old: { DRAG_PX: 18, TAP_PX: 24, LOCK: true, CENTROID: true, DEAD: 0.06, IMMEDIATE: false },
+  new: { DRAG_PX: 28, TAP_PX: 32, LOCK: true, CENTROID: true, DEAD: 0.04, IMMEDIATE: false },
 };
 
 export interface Env {
@@ -160,8 +161,19 @@ export class Stroke {
     const { t, n } = this.env;
     const cx = this.tune.CENTROID ? this.sx / this.cnt : x;
     const cy = this.tune.CENTROID ? this.sy / this.cnt : y;
-    if (edgeDist(cx, cy, t) < this.tune.DEAD) return -1;
     const i = cellAt(cx, cy, t, n);
-    return i >= 0 && this.env.editable(i) ? i : -1;
+    if (i < 0 || !this.env.editable(i)) return -1;
+    // ふちの すぐ そばは 迷う。ただし ふちの 向こうが さわれない マス（ヒント・盤の 外）なら 迷わない
+    const D = this.tune.DEAD * t;
+    const c = i % n;
+    const r = Math.floor(i / n);
+    const fx = cx - c * t;
+    const fy = cy - r * t;
+    const amb = (j: number): boolean => j >= 0 && this.env.editable(j);
+    if (fx < D && c > 0 && amb(i - 1)) return -1;
+    if (fx > t - D && c < n - 1 && amb(i + 1)) return -1;
+    if (fy < D && r > 0 && amb(i - n)) return -1;
+    if (fy > t - D && r < n - 1 && amb(i + n)) return -1;
+    return i;
   }
 }

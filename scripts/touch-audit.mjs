@@ -8,7 +8,7 @@ import { launch } from './pw.mjs';
 import { readFileSync } from 'node:fs';
 const [url = 'http://localhost:5414', id = '8-3', count = '200'] = process.argv.slice(2);
 const SIGMAS = (process.env.SIGMAS ?? '5,7').split(',').map(Number);
-const q = process.env.NAIVE ? 'naive&mute' : 'mute';
+const q = process.env.NAIVE ? 'naive&mute' : process.env.OLD ? 'old&mute' : 'mute';
 const worlds = JSON.parse(readFileSync(new URL('../src/levels.json', import.meta.url), 'utf8'));
 const lv = Object.fromEntries(worlds.flatMap((w) => w.levels.map((l) => [l.id, l])))[id];
 const mulberry = (a) => () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };

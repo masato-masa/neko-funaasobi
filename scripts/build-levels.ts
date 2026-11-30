@@ -2,12 +2,14 @@
 // 面の番号（ワールド・面）→ 種 → 同じ 面。 ふねを ならべた 正解を 先に 作り、ヒントの マス（と 数字）を すこしずつ 抜いて、
 // 「その ワールドで 使える 手筋だけで 解ける」まま めやすの 量に ちかづける。 条件に 合う 候補を K 個 集めて、ヒントの 量が 単調に なる ものを 選ぶ。
 import { readFileSync, writeFileSync } from 'node:fs';
-import { RULE_BY_ID, WORLD_TEXT, humanSolve, levelAllow, puzOf, solveAll, type LevelDef } from '../src/logic.ts';
+import { RULE_BY_ID, WORLD_TEXT, humanSolve, levelAllow, puzOf, randomLog10, solveAll, type LevelDef } from '../src/logic.ts';
 import { hash2, mulberry32 } from '../src/rng.ts';
 import { FLEETS, PLAN, type Plan } from './plan.ts';
 import { hardOf } from './hard.ts';
 
-const K = Number(process.env.K ?? 30);
+const K = Number(process.env.K ?? 80);
+const ODDS_W = Number(process.env.ODDS_W ?? 1.5);
+const GROW8 = Number(process.env.GROW8 ?? 1.5); // 最終 ワールドは「ためしてみる」の 山へ なだらかに のぼる ため 大きめ
 const GROW = 1.12; // 同じ 盤の 中で、前の 面より これだけ 難しく したい（重み。条件では ない）
 
 function place(n: number, fleet: number[], rnd: () => number): boolean[] | null {
@@ -54,6 +56,7 @@ interface Cand {
   def: LevelDef;
   dens: number;
   hard: number;
+  odds: number; // でたらめ成功率（常用対数）
   nGiv: number;
 }
 const why: Record<string, number> = {};
@@ -154,7 +157,7 @@ function attempt(w: number, j: number, pl: Plan, rnd: () => number): Cand | null
     if ((hs.used[need] ?? 0) < 1 || humanSolve(p, allow, new Set([need])).solved) return no('need');
   }
   def = { ...def, use: Object.keys(hs.used).map(Number).sort((a, b) => a - b) };
-  return { def, dens: givCount(def) / N, hard: hardOf(def), nGiv: givCount(def) };
+  return { def, dens: givCount(def) / N, hard: hardOf(def), odds: randomLog10(p), nGiv: givCount(def) };
 }
 
 const arg = process.argv[2] ?? '';
@@ -188,12 +191,17 @@ for (let w = 0; w < PLAN.length; w++) {
     const same: boolean = !!prev && prev.def.n === pl.sizes[j];
     let pool: Cand[] = same ? cands.filter((c) => c.dens <= prev!.dens + 1e-9) : cands;
     if (!pool.length) pool = [cands.slice().sort((a, b) => a.dens - b.dens)[0]!];
+    const odds0 = prev ? prev.odds : NaN;
     const hmin = Math.min(...pool.map((c) => c.hard));
     const cost = (c: Cand): number => {
       const dc = Math.abs(c.dens - pl.dens[j]!) * 6;
       if (!prev) return dc + 0.7 * Math.log(c.hard / hmin);
-      return dc + Math.abs(Math.log(c.hard / (prev.hard * (same ? GROW : 1.2))));
+      // 同じ ワールドの 中で でたらめ成功率が 前の 面より 上がる ほうへ（重み。条件では ない）
+      const inv = prev && !isNaN(odds0) ? ODDS_W * Math.max(0, odds0 - c.odds) : 0;
+      const drop = 2 * Math.max(0, Math.log(prev.hard / c.hard)); // 難しさが 前の 面より 下がる のも 避ける
+      return dc + inv + drop + Math.abs(Math.log(c.hard / (prev.hard * (same ? (w === 7 ? GROW8 : GROW) : 1.2))));
     };
+    if (process.env.DBG) console.log('  候補の 難:', pool.map((c) => `${c.hard.toFixed(0)}/${c.nGiv}`).sort().join(' '));
     pool.sort((a, b) => cost(a) - cost(b));
     const pick = pool[0]!;
     seen.add(pick.def.sol);

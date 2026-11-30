@@ -39,7 +39,7 @@ export const RULES: RuleMeta[] = [
   { id: R.ROCK, name: 'いわは みず', text: 'いわの マスには ふねを おけない', world: 5, w: 0.2 },
   { id: R.LEN, name: 'ながさの しるし', text: '数字の マスは、その 長さの ふねの 一部', world: 6, w: 1.4 },
   { id: R.TOTAL, name: 'ぜんぶの かず', text: 'ふねの マスの ぜんぶの 数から、かくれた 数字が わかる', world: 7, w: 1.4 },
-  { id: R.TRY, name: 'ためしてみる', text: 'ここを ふねに（みずに）すると 進めて 矛盾する → 反対が 正しい', world: 7, w: 8 },
+  { id: R.TRY, name: 'ためしてみる', text: 'ここを ふねに（みずに）すると 進めて 矛盾する → 反対が 正しい', world: 7, w: 5 },
 ];
 export const RULE_BY_ID: Record<number, RuleMeta> = Object.fromEntries(RULES.map((r) => [r.id, r]));
 const ORDER: number[] = [R.ROCK, R.SHAPE, R.DIAG, R.DONE, R.FILL, R.MAXLEN, R.TOOLONG, R.LEN, R.FLEET, R.LINE];

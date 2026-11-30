@@ -329,6 +329,7 @@ worlds.forEach((w, wi) => {
       if (errorsOf(p, val).lines.has(row)) cntDetected++;
     }
   });
+  for (let k = 1; k < odds.length; k++) ok(odds[k]! >= odds[k - 1]! - 0.5, `W${wi + 1}-${k + 1} でたらめ成功率が 前の 面より 下がった（${odds[k - 1]!.toFixed(2)} → ${odds[k]!.toFixed(2)}）`);
   worldOdds.push(odds);
   // 難しさの 山: どの 面も そのワールドの 最終面の 1.25 倍を こえない
   const hs = w.levels.map((l) => hardOf(l));

@@ -24,5 +24,5 @@ export const PLAN: Plan[] = [
   { sizes: [7, 8, 8, 8, 8], kinds: 'wsebm', need: { 0: R.LINE }, dens: [0.2, 0.18, 0.16, 0.15, 0.14] },
   { sizes: [8, 8, 8, 8, 8], kinds: 'wsebmx', need: { 0: R.ROCK }, dens: [0.16, 0.14, 0.12, 0.1, 0.09], rocks: [3, 3, 3, 3, 3] },
   { sizes: [8, 8, 8, 8, 8], kinds: 'wsebmxd', need: { 0: R.LEN }, dens: [0.14, 0.12, 0.1, 0.09, 0.08], rocks: [3, 3, 4, 4, 4] },
-  { sizes: [8, 8, 8, 8, 8], kinds: 'wsebmxd', need: { 0: R.TOTAL, 3: R.TRY, 4: R.TRY }, dens: [0.12, 0.11, 0.1, 0.1, 0.1], rocks: [2, 2, 2, 2, 2], hide: [2, 2, 3, 3, 4] },
+  { sizes: [8, 8, 8, 8, 8], kinds: 'wsebmxd', need: { 0: R.TOTAL, 3: R.TRY, 4: R.TRY }, dens: [0.16, 0.15, 0.14, 0.12, 0.1], rocks: [2, 2, 2, 2, 2], hide: [2, 2, 3, 3, 4] },
 ];

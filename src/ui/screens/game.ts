@@ -10,8 +10,9 @@ import type { Deps } from '../types.ts';
 const stars = (n: number): string => [0, 1, 2].map((i) => `<span class="star${i < n ? ' on' : ''}">★</span>`).join('');
 const reduced = (): boolean => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const MAX_T = 52; // 1 マスの最大（px）
+const MAX_T = 64; // 1 マスの最大（px）
 const MIN_T = 22;
+const GUT = 0.72; // 数字の 余白（マス単位）
 const SVGNS = 'http://www.w3.org/2000/svg';
 const HINT = '#ff9d2e';
 export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () => void {
@@ -227,13 +228,13 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     fleetEl.innerHTML = html;
   };
   const layout = (): void => {
-    const w = wrap.clientWidth - 10;
-    const h = wrap.clientHeight - msgEl.offsetHeight - 8;
-    t = Math.max(MIN_T, Math.min(MAX_T, Math.floor(Math.min(w, h) / (n + 0.8))));
-    gl = Math.round(t * 0.8);
-    gt = Math.round(t * 0.8);
-    const W = gl + n * t + 4;
-    const H = gt + n * t + 4;
+    const w = wrap.clientWidth - 2;
+    const h = wrap.clientHeight - msgEl.offsetHeight - 6;
+    t = Math.max(MIN_T, Math.min(MAX_T, Math.floor(Math.min(w, h) / (n + GUT))));
+    gl = Math.round(t * GUT);
+    gt = Math.round(t * GUT);
+    const W = gl + n * t + 2;
+    const H = gt + n * t + 2;
     stage.style.width = `${W}px`;
     stage.style.height = `${H}px`;
     board.setAttribute('width', String(W));
@@ -440,6 +441,23 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
       setMsg(baseMsg());
     }, 12000);
   };
+  // 1 段目で 教える 範囲（行・列の 番号）。答えの マスは 言わない
+  const rangeText = (h: Extract<Hint, { kind: 'move' }>): string => {
+    const rows = new Set<number>();
+    const cols = new Set<number>();
+    for (const L of h.lines) (L < n ? rows : cols).add((L < n ? L : L - n) + 1);
+    if (!rows.size && !cols.size) {
+      for (const i of h.cells) {
+        rows.add(Math.floor(i / n) + 1);
+        cols.add((i % n) + 1);
+      }
+      if (rows.size > 2 && cols.size > 2) return 'だいだいの わの あたり';
+      if (rows.size <= cols.size) cols.clear();
+      else rows.clear();
+    }
+    const parts = [...[...rows].sort((a, b) => a - b).map((r) => `${r} 行目`), ...[...cols].sort((a, b) => a - b).map((c) => `${c} 列目`)];
+    return parts.join('と ');
+  };
   // ヒントは 2 段。1 回目 = どの あたりを 見るか と 手筋の 名前、もう 1 回 おすと 答えの マス。2 段目は ヒントの 数に 数えない。
   const doHint = (): void => {
     if (cleared) return;
@@ -458,7 +476,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     hintsUsed++;
     curHint = h;
     hintStage = h.kind === 'move' && h.rule >= 0 && (h.cells.length || h.lines.length) ? 1 : 2;
-    if (h.kind === 'move') setMsg(hintStage === 1 ? `手筋「${h.name}」が 使える ところが あるよ（だいだいの わ）。もう 一度 おすと 答え` : `${h.name} ― ${h.text}`, true);
+    if (h.kind === 'move') setMsg(hintStage === 1 ? `手筋「${h.name}」― ${rangeText(h)}を 見てみよう（だいだいの わ）。もう 一度 おすと 答え` : `${h.name} ― ${h.text}`, true);
     else setMsg(h.text, true);
     drawHint();
     persist();
