@@ -26,17 +26,17 @@ function openSheet(body: string, wire?: (root: HTMLElement, close: () => void) =
 export function openHelpSheet(kinds = 'wseb'): void {
   const cell = (svg: string, name: string, how: string): string => `<div class="lg-cell"><span class="lg-pic">${svg}</span><span class="lg-name">${name}</span><span class="lg-how">${how}</span></div>`;
   const items = [
-    cell(pieceSvg('water'), 'みず', 'ふねなし'),
-    cell(pieceSvg('single'), 'ひとつ', '1 マス'),
+    cell(pieceSvg('water'), '水', '船なし'),
+    cell(pieceSvg('single'), '一つ', '1 マス'),
     cell(pieceSvg('end'), 'はし', 'のびる'),
   ];
-  if (kinds.includes('m')) items.push(cell(pieceSvg('mid'), 'まんなか', '両どなり'));
-  if (kinds.includes('x')) items.push(cell(pieceSvg('rock'), 'いわ', 'おけない'));
-  if (kinds.includes('d')) items.push(cell(pieceSvg('label'), '数字', 'その 長さ'));
+  if (kinds.includes('m')) items.push(cell(pieceSvg('mid'), '真ん中', '両どなり'));
+  if (kinds.includes('x')) items.push(cell(pieceSvg('rock'), '岩', '置けない'));
+  if (kinds.includes('d')) items.push(cell(pieceSvg('label'), '数字', 'その長さ'));
   openSheet(
     `<h2 class="sheet-title">遊び方</h2>
      <ul class="help-list" style="list-style:none;padding-left:0"><li>数字はその行・列にある船のマスの数。船は直線で、斜めを含めて他の船と接しません。</li></ul>
-     <button class="sheet-btn sheet-close" type="button">とじる</button>`,
+     <button class="sheet-btn sheet-close" type="button">閉じる</button>`,
   );
 }
 
@@ -47,7 +47,7 @@ export function openSettingsSheet(): void {
        <span>効果音</span>
        <button class="switch mute-toggle" type="button" role="switch" aria-checked="${isOn()}" aria-label="効果音の入切"></button>
      </div>
-     <button class="sheet-btn sheet-close" type="button">とじる</button>`,
+     <button class="sheet-btn sheet-close" type="button">閉じる</button>`,
     (root) => {
       const t = root.querySelector<HTMLButtonElement>('.mute-toggle')!;
       t.addEventListener('click', () => {
@@ -64,9 +64,9 @@ export function openDevSheet(store: Progress, refresh: () => void): void {
     `<h2 class="sheet-title">テストツール</h2>
      <p class="dev-note">本番では使わない、動作確認用のボタンです。</p>
      <button class="sheet-row unlock-all" type="button">全ステージ開放</button>
-     <button class="sheet-row danger clear-all" type="button">きろくを ぜんぶ けす</button>
+     <button class="sheet-row danger clear-all" type="button">記録を全部消す</button>
      <p class="dev-status"></p>
-     <button class="sheet-link sheet-close" type="button">とじる</button>`,
+     <button class="sheet-link sheet-close" type="button">閉じる</button>`,
     (root) => {
       const status = root.querySelector<HTMLElement>('.dev-status')!;
       root.querySelector('.unlock-all')!.addEventListener('click', () => {
@@ -75,9 +75,9 @@ export function openDevSheet(store: Progress, refresh: () => void): void {
         refresh();
       });
       root.querySelector('.clear-all')!.addEventListener('click', () => {
-        if (!window.confirm('きろくを ぜんぶ けしますか？')) return;
+        if (!window.confirm('記録を全部消しますか？')) return;
         store.clear();
-        status.textContent = 'きろくを消しました。';
+        status.textContent = '記録を消しました。';
         refresh();
       });
     },

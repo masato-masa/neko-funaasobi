@@ -28,18 +28,18 @@ export interface RuleMeta {
   w: number; // 難しさの 重み
 }
 export const RULES: RuleMeta[] = [
-  { id: R.DIAG, name: 'ななめは みず', text: 'ふねの ななめ（かど）の マスは ほかの ふねに ふれる → みず', world: 0, w: 0.2 },
-  { id: R.DONE, name: 'かずが そろった', text: '数字と おなじ 数の ふねが そろった → のこりは みず', world: 0, w: 0.4 },
-  { id: R.FILL, name: 'のこりは ふね', text: 'あと 必要な 数と、あいている マスの 数が おなじ → ぜんぶ ふね', world: 0, w: 0.6 },
-  { id: R.SHAPE, name: 'しるしの かたち', text: 'ふねの しるしから、となりの マスが ふねか みずか きまる', world: 0, w: 0.3 },
-  { id: R.MAXLEN, name: 'いちばん ながい ふね', text: '一番 長い ふねの 長さに なった → りょうはしは みず', world: 1, w: 1.2 },
-  { id: R.TOOLONG, name: 'ながすぎる', text: 'ここを ふねに すると、つながって 一番 長い ふねより 長くなる → みず', world: 2, w: 1.6 },
-  { id: R.FLEET, name: 'のこりの ふね', text: '見つけた ふねを ひくと、のこりの ふねの 長さが わかる → のばす / とめる', world: 3, w: 2.2 },
-  { id: R.LINE, name: 'ならびを しらべる', text: 'この 行（列）の ならべ方を ぜんぶ 考えると、どの ならべ方でも きまる マスが ある', world: 4, w: 3 },
-  { id: R.ROCK, name: 'いわは みず', text: 'いわの マスには ふねを おけない', world: 5, w: 0.2 },
-  { id: R.LEN, name: 'ながさの しるし', text: '数字の マスは、その 長さの ふねの 一部', world: 6, w: 1.4 },
-  { id: R.TOTAL, name: 'ぜんぶの かず', text: 'ふねの マスの ぜんぶの 数から、かくれた 数字が わかる', world: 7, w: 1.4 },
-  { id: R.TRY, name: 'ためしてみる', text: 'ここを ふねに（みずに）すると 進めて 矛盾する → 反対が 正しい', world: 7, w: 5 },
+  { id: R.DIAG, name: '斜めは水', text: '船の斜め（かど）のマスは他の船に触れる → 水', world: 0, w: 0.2 },
+  { id: R.DONE, name: '数が揃った', text: '数字と同じ数の船が揃った → 残りは水', world: 0, w: 0.4 },
+  { id: R.FILL, name: '残りは船', text: 'あと必要な数と、空いているマスの数が同じ → 全部船', world: 0, w: 0.6 },
+  { id: R.SHAPE, name: '印の形', text: '船の印から、隣のマスがふねかみずか決まる', world: 0, w: 0.3 },
+  { id: R.MAXLEN, name: '一番長い船', text: '一番長い船の長さになった → 両端は水', world: 1, w: 1.2 },
+  { id: R.TOOLONG, name: '流すぎる', text: 'ここを船にすると、つながって一番長い船より長くなる → 水', world: 2, w: 1.6 },
+  { id: R.FLEET, name: '残りの船', text: '見つけた船をひくと、残りの船の長さが分かる → のばす / とめる', world: 3, w: 2.2 },
+  { id: R.LINE, name: '並びを調べる', text: 'この行（列）の並べ方を全部考えると、どの並べ方でも決まるマスがある', world: 4, w: 3 },
+  { id: R.ROCK, name: '岩は水', text: '岩のマスには船を置けない', world: 5, w: 0.2 },
+  { id: R.LEN, name: 'ながさの印', text: '数字のマスは、その長さの船の一部', world: 6, w: 1.4 },
+  { id: R.TOTAL, name: '全部の数', text: '船のマスの全部の数から、かくれた数字が分かる', world: 7, w: 1.4 },
+  { id: R.TRY, name: 'ためしてみる', text: 'ここを船に（水に）すると進めて矛盾する → 反対が正しい', world: 7, w: 5 },
 ];
 export const RULE_BY_ID: Record<number, RuleMeta> = Object.fromEntries(RULES.map((r) => [r.id, r]));
 const ORDER: number[] = [R.ROCK, R.SHAPE, R.DIAG, R.DONE, R.FILL, R.MAXLEN, R.TOOLONG, R.LEN, R.FLEET, R.LINE];
@@ -59,14 +59,14 @@ export interface WorldText {
   kinds: string; // 出てくる ヒントの しるし
 }
 export const WORLD_TEXT: WorldText[] = [
-  { name: 'うみと ふね', teach: '数字 = その 行・列の ふねの マスの 数。ふねは まっすぐで、ななめも ふくめて ほかの ふねに ふれない', kinds: 'wseb' },
-  { name: 'ながい ふね', teach: '一番 長い ふねが できあがったら、そのりょうはしは みず', kinds: 'wsebm' },
-  { name: 'ながすぎる', teach: 'ふねに すると 一番 長い ふねより 長くなる マスは みず', kinds: 'wsebm' },
-  { name: 'のこりの ふね', teach: '見つけた ふねを 数えよう。のこりの ふねから、のばす・とめるが わかる', kinds: 'wsebm' },
-  { name: 'ならびを しらべる', teach: '1 行（列）の ならべ方を 思いうかべて、どれでも ふねに なる マスを 見つけよう', kinds: 'wsebm' },
-  { name: 'いわの うみ', teach: 'いわの マスには ふねを おけない（みずと おなじ）', kinds: 'wsebmx' },
-  { name: 'ながさの しるし', teach: '数字の マスは、その 数の 長さの ふねの 一部', kinds: 'wsebmxd' },
-  { name: 'きりの うみ', teach: '数字が かくれた 行・列は、ふねの ぜんぶの 数から わかる。むずかしい ときは「ためしてみる」', kinds: 'wsebmxd' },
+  { name: '海と船', teach: '数字 = その行・列の船のマスの数。船はまっすぐで、斜めも含めて他の船に触れない', kinds: 'wseb' },
+  { name: '長い船', teach: '一番長い船ができあがったら、その両端は水', kinds: 'wsebm' },
+  { name: '流すぎる', teach: '船にすると一番長い船より長くなるマスは水', kinds: 'wsebm' },
+  { name: '残りの船', teach: '見つけた船を数えよう。残りの船から、のばす・とめるが分かる', kinds: 'wsebm' },
+  { name: '並びを調べる', teach: '1 行（列）の並べ方を思いうかべて、どれでも船になるマスを見つけよう', kinds: 'wsebm' },
+  { name: '岩の海', teach: '岩のマスには船を置けない（水と同じ）', kinds: 'wsebmx' },
+  { name: 'ながさの印', teach: '数字のマスは、その数の長さの船の一部', kinds: 'wsebmxd' },
+  { name: 'きりの海', teach: '数字がかくれた行・列は、船の全部の数から分かる。難しいときは「ためしてみる」', kinds: 'wsebmxd' },
 ];
 
 // ---------------------------------------------------------------- 盤の 下ごしらえ
@@ -298,7 +298,7 @@ export interface Step {
   infs: Inf[];
 }
 type Out = Inf[];
-const lineName = (p: Puz, L: number): string => (L < p.n ? 'この 行' : 'この 列');
+const lineName = (p: Puz, L: number): string => (L < p.n ? 'この行' : 'この列');
 
 function ruleRock(p: Puz, val: Int8Array, out: Out): void {
   for (let i = 0; i < p.N; i++) if (p.giv[i] === 'x' && val[i] === 0) out.push({ cell: i, v: 1, why: [i] });
@@ -357,13 +357,13 @@ function ruleCount(p: Puz, val: Int8Array, out: Out, allowTotal: boolean, kind: 
     if (!unk.length) continue;
     const rule = cl.derived ? R.TOTAL : kind === 'done' ? R.DONE : R.FILL;
     const boatsHere = cells.filter((c) => val[c] === 2);
-    if (kind === 'done' && b === cl.c) for (const c of unk) out.push({ cell: c, v: 1, why: boatsHere, lines: [L], rule, text: `${lineName(p, L)}は ふねが ${cl.c} こ そろった → のこりは みず` });
-    if (kind === 'fill' && b + unk.length === cl.c) for (const c of unk) out.push({ cell: c, v: 2, why: boatsHere, lines: [L], rule, text: `${lineName(p, L)}は あと ${cl.c - b} こ。あいている マスも ${unk.length} こ → ぜんぶ ふね` });
+    if (kind === 'done' && b === cl.c) for (const c of unk) out.push({ cell: c, v: 1, why: boatsHere, lines: [L], rule, text: `${lineName(p, L)}は船が ${cl.c} こ揃った → 残りは水` });
+    if (kind === 'fill' && b + unk.length === cl.c) for (const c of unk) out.push({ cell: c, v: 2, why: boatsHere, lines: [L], rule, text: `${lineName(p, L)}はあと ${cl.c - b} こ。空いているマスも ${unk.length} こ → 全部船` });
   }
 }
 function ruleMaxlen(p: Puz, val: Int8Array, out: Out): void {
   const { list } = groupsOf(p, val);
-  for (const g of list) if (g.straight && g.len === p.Lmax) for (const e of g.open) out.push({ cell: e, v: 1, why: g.cells, text: `ふねが 一番 長い ${p.Lmax} マスに なった → りょうはしは みず` });
+  for (const g of list) if (g.straight && g.len === p.Lmax) for (const e of g.open) out.push({ cell: e, v: 1, why: g.cells, text: `船が一番長い ${p.Lmax} マスになった → 両端は水` });
 }
 function adjGroups(p: Puz, val: ArrayLike<number>, gid: Int16Array, list: Group[], i: number): Group[] {
   const seen: Group[] = [];
@@ -383,7 +383,7 @@ function ruleToolong(p: Puz, val: Int8Array, out: Out): void {
     const ag = adjGroups(p, val, gid, list, i);
     if (!ag.length) continue;
     const t = 1 + ag.reduce((s, g) => s + g.len, 0);
-    if (t > p.Lmax) out.push({ cell: i, v: 1, why: ag.flatMap((g) => g.cells), text: `ここを ふねに すると ${t} マスに なる（一番 長い ふねは ${p.Lmax}） → みず` });
+    if (t > p.Lmax) out.push({ cell: i, v: 1, why: ag.flatMap((g) => g.cells), text: `ここを船にすると ${t} マスになる（一番長い船は ${p.Lmax}） → 水` });
   }
 }
 function ruleFleet(p: Puz, val: Int8Array, out: Out): void {
@@ -401,7 +401,7 @@ function ruleFleet(p: Puz, val: Int8Array, out: Out): void {
   }
   const closedCells = list.filter((g) => g.closed).flatMap((g) => g.cells);
   if (total === 0) {
-    for (let i = 0; i < p.N; i++) if (val[i] === 0) out.push({ cell: i, v: 1, why: closedCells, text: 'ふねは ぜんぶ 見つけた → のこりは みず' });
+    for (let i = 0; i < p.N; i++) if (val[i] === 0) out.push({ cell: i, v: 1, why: closedCells, text: '船は全部見つけた → 残りは水' });
     return;
   }
   for (const g of list) {
@@ -414,15 +414,15 @@ function ruleFleet(p: Puz, val: Int8Array, out: Out): void {
         if (m === g.len) has = true;
       }
     if (!mx) continue;
-    if (mx === g.len) for (const e of g.open) out.push({ cell: e, v: 1, why: g.cells, text: `のこりの ふねに ${g.len} マスより 長い ものは ない → ここで とまる` });
-    else if (!has && g.open.length === 1) out.push({ cell: g.open[0]!, v: 2, why: g.cells, text: `のこりの ふねに ${g.len} マスの ものは ない → のびる` });
+    if (mx === g.len) for (const e of g.open) out.push({ cell: e, v: 1, why: g.cells, text: `残りの船に ${g.len} マスより長いものはない → ここでとまる` });
+    else if (!has && g.open.length === 1) out.push({ cell: g.open[0]!, v: 2, why: g.cells, text: `残りの船に ${g.len} マスのものはない → のびる` });
   }
   for (let i = 0; i < p.N; i++) {
     if (val[i] !== 0) continue;
     const ag = adjGroups(p, val, gid, list, i);
     if (!ag.length) continue;
     const t = 1 + ag.reduce((s, g) => s + g.len, 0);
-    if (t > maxAvail) out.push({ cell: i, v: 1, why: ag.flatMap((g) => g.cells), text: `ここを ふねに すると ${t} マス。のこりの ふねは 最大 ${maxAvail} → みず` });
+    if (t > maxAvail) out.push({ cell: i, v: 1, why: ag.flatMap((g) => g.cells), text: `ここを船にすると ${t} マス。残りの船は最大 ${maxAvail} → 水` });
   }
 }
 function ruleLen(p: Puz, val: Int8Array, out: Out): void {
@@ -434,8 +434,8 @@ function ruleLen(p: Puz, val: Int8Array, out: Out): void {
   }
   for (const [g, k] of lab) {
     if (!g.straight) continue;
-    if (g.len === k) for (const e of g.open) out.push({ cell: e, v: 1, why: g.cells, text: `数字の ふねは ${k} マス。そろった → りょうはしは みず` });
-    else if (g.len < k && g.open.length === 1) out.push({ cell: g.open[0]!, v: 2, why: g.cells, text: `数字の ふねは ${k} マス。まだ たりない → のびる` });
+    if (g.len === k) for (const e of g.open) out.push({ cell: e, v: 1, why: g.cells, text: `数字の船は ${k} マス。揃った → 両端は水` });
+    else if (g.len < k && g.open.length === 1) out.push({ cell: g.open[0]!, v: 2, why: g.cells, text: `数字の船は ${k} マス。まだ足りない → のびる` });
   }
   for (let i = 0; i < p.N; i++) {
     if (val[i] !== 0) continue;
@@ -444,7 +444,7 @@ function ruleLen(p: Puz, val: Int8Array, out: Out): void {
     const t = 1 + ag.reduce((s, g) => s + g.len, 0);
     for (const g of ag) {
       const k = lab.get(g);
-      if (k !== undefined && t > k) out.push({ cell: i, v: 1, why: g.cells, text: `ここを ふねに すると ${t} マス。数字は ${k} → みず` });
+      if (k !== undefined && t > k) out.push({ cell: i, v: 1, why: g.cells, text: `ここを船にすると ${t} マス。数字は ${k} → 水` });
     }
   }
 }
@@ -524,8 +524,8 @@ function ruleLine(p: Puz, val: Int8Array, out: Out, allowTotal: boolean): void {
     if (valid === 0) continue;
     const rule = cl.derived ? R.TOTAL : R.LINE;
     unk.forEach((k, t) => {
-      if (times[t] === valid) out.push({ cell: cells[k]!, v: 2, why: [], lines: [L], rule, text: `${lineName(p, L)}は あと ${need} こ。ならべ方を ぜんぶ 考えると ここは かならず ふね` });
-      else if (times[t] === 0) out.push({ cell: cells[k]!, v: 1, why: [], lines: [L], rule, text: `${lineName(p, L)}は あと ${need} こ。ならべ方を ぜんぶ 考えると ここは かならず みず` });
+      if (times[t] === valid) out.push({ cell: cells[k]!, v: 2, why: [], lines: [L], rule, text: `${lineName(p, L)}はあと ${need} こ。並べ方を全部考えるとここは必ず船` });
+      else if (times[t] === 0) out.push({ cell: cells[k]!, v: 1, why: [], lines: [L], rule, text: `${lineName(p, L)}はあと ${need} こ。並べ方を全部考えるとここは必ず水` });
     });
   }
 }
@@ -583,8 +583,8 @@ function tryStep(p: Puz, val: Int8Array, allow: number): Found {
       t[i] = v;
       if (propagate(p, t, allow).contra) {
         const o: 1 | 2 = v === 2 ? 1 : 2;
-        const word = v === 2 ? 'ふねに' : 'みずに';
-        return { rule: R.TRY, infs: [{ cell: i, v: o, why: [i], text: `ここを ${word} すると 進めて 矛盾する → ${o === 1 ? 'みず' : 'ふね'}` }] };
+        const word = v === 2 ? '船に' : '水に';
+        return { rule: R.TRY, infs: [{ cell: i, v: o, why: [i], text: `ここを ${word} すると進めて矛盾する → ${o === 1 ? '水' : '船'}` }] };
       }
     }
   }
@@ -768,7 +768,7 @@ export function hintFor(p: Puz, val: Int8Array, sol: string, allow: number): Hin
   for (let i = 0; i < p.N; i++) if ((val[i] === 2 && sol[i] !== '#') || (val[i] === 1 && sol[i] === '#')) wrong.push(i);
   if (wrong.length) {
     const wb = wrong.filter((i) => val[i] === 2);
-    return { kind: 'mistake', cells: wrong, text: wb.length ? 'ここの ふねは ちがうみたい（オレンジの ところ）。けすか、もどして みて' : 'ここの みずは ちがうみたい。ここは ふねだよ' };
+    return { kind: 'mistake', cells: wrong, text: wb.length ? 'ここの船は違うみたい（オレンジのところ）。消すか、戻して見て' : 'ここの水は違うみたい。ここはふねだよ' };
   }
   const cur = val.slice();
   const f = findStep(p, cur, allow);
@@ -789,7 +789,7 @@ export function hintFor(p: Puz, val: Int8Array, sol: string, allow: number): Hin
     };
   }
   // 手筋で 進めない とき（ふつうは 起きない）: 正解の ふねを 1 つ 教える
-  for (let i = 0; i < p.N; i++) if (sol[i] === '#' && val[i] !== 2) return { kind: 'move', rule: -1, name: 'ここは ふね', text: 'ここは ふねの 一部', cells: [], lines: [], boats: [i], water: [] };
+  for (let i = 0; i < p.N; i++) if (sol[i] === '#' && val[i] !== 2) return { kind: 'move', rule: -1, name: 'ここは船', text: 'ここは船の一部', cells: [], lines: [], boats: [i], water: [] };
   return { kind: 'done' };
 }
 

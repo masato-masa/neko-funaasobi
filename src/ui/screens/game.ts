@@ -67,34 +67,34 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     <div class="app game-screen">
       <header class="header">
         <div class="header-row">
-          <div class="header-left"><button class="icon-btn back-btn" type="button" aria-label="もどる">${iconBack()}</button></div>
+          <div class="header-left"><button class="icon-btn back-btn" type="button" aria-label="戻る">${iconBack()}</button></div>
           <h1 class="title">ステージ ${level.id}</h1>
           <div class="header-actions">
             <button class="icon-btn help-btn" type="button" aria-label="遊びかた">${iconHelp()}</button>
             <button class="icon-btn settings-btn" type="button" aria-label="設定">${iconGear()}</button>
           </div>
         </div>
-        <div class="status-bar"><span class="stat fleet" aria-label="のこりの ふね"></span></div>
+        <div class="status-bar"><span class="stat fleet" aria-label="残りの船"></span></div>
       </header>
-      <div class="board-wrap"><div class="stage"><svg class="board" xmlns="${SVGNS}" role="img" aria-label="盤。マスを タップか なぞって ふね・みずを ぬる"></svg></div><p class="msg" aria-live="polite"></p></div>
+      <div class="board-wrap"><div class="stage"><svg class="board" xmlns="${SVGNS}" role="img" aria-label="盤。マスをタップかなぞって船・水をぬる"></svg></div><p class="msg" aria-live="polite"></p></div>
       <p class="sr-only" aria-live="polite"></p>
       <footer class="footer tools">
-        <div class="mode" role="group" aria-label="ぬる もの">
-          <button class="mode-btn" type="button" data-brush="1" aria-pressed="false">みず</button>
-          <button class="mode-btn" type="button" data-brush="2" aria-pressed="true">ふね</button>
+        <div class="mode" role="group" aria-label="ぬるもの">
+          <button class="mode-btn" type="button" data-brush="1" aria-pressed="false">水</button>
+          <button class="mode-btn" type="button" data-brush="2" aria-pressed="true">船</button>
         </div>
-        <button class="tool undo-btn" type="button" aria-label="ひとつもどす" disabled>${iconUndo()}</button>
-        <button class="tool retry-btn" type="button" aria-label="やりなおし">${iconReset()}</button>
+        <button class="tool undo-btn" type="button" aria-label="一つ戻す" disabled>${iconUndo()}</button>
+        <button class="tool retry-btn" type="button" aria-label="やり直し">${iconReset()}</button>
         <button class="tool hint-btn" type="button" aria-label="ヒント">${iconHint()}</button>
       </footer>
       <div class="overlay game-message" hidden>
         <div class="sheet message-card">
-          <p class="message-title">ふねが ぜんぶ そろった！</p>
+          <p class="message-title">船が全部揃った！</p>
           <p class="message-stars"></p>
           <p class="message-sub"></p>
           <div class="message-buttons">
-            <button class="sheet-btn next-btn" type="button">つぎへ</button>
-            <button class="sheet-btn quiet again-btn" type="button">もういちど</button>
+            <button class="sheet-btn next-btn" type="button">次へ</button>
+            <button class="sheet-btn quiet again-btn" type="button">もう一度</button>
             <button class="sheet-btn quiet select-btn" type="button">ステージへ</button>
           </div>
         </div>
@@ -219,7 +219,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
   };
   const drawFleet = (): void => {
     const cnt = fleetCounts(P, st);
-    let html = '<span class="stat-label">のこり</span>';
+    let html = '<span class="stat-label">残り</span>';
     for (let k = P.Lmax; k >= 1; k--) {
       const left = P.fleet[k - 1]! - cnt[k]!;
       if (!P.fleet[k - 1]) continue;
@@ -305,7 +305,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
         stage.appendChild(sp);
       }
     }
-    srEl.textContent = 'ふねが ぜんぶ そろったよ';
+    srEl.textContent = '船が全部揃ったよ';
     overlayTimer = window.setTimeout(() => {
       if (disposed) return;
       q('.message-stars').innerHTML = stars(stn);
@@ -334,7 +334,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     const now = errs.cells.size + errs.lines.size;
     if (now) {
       if (now > eb || !msgEl.classList.contains('note')) {
-        setMsg('ルールに あわない ところが あるよ（赤い ところ）', true);
+        setMsg('ルールに合わないところがあるよ（赤いところ）', true);
         if (now > eb) sfx.wrong();
       }
     } else if (msgEl.classList.contains('note')) setMsg(baseMsg());
@@ -409,7 +409,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     st = Int8Array.from(s2);
     refresh();
     persist();
-    if (errs.cells.size || errs.lines.size) setMsg('ルールに あわない ところが あるよ（赤い ところ）', true);
+    if (errs.cells.size || errs.lines.size) setMsg('ルールに合わないところがあるよ（赤いところ）', true);
     else setMsg(baseMsg());
   };
   const undo = (): void => {
@@ -451,7 +451,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
         rows.add(Math.floor(i / n) + 1);
         cols.add((i % n) + 1);
       }
-      if (rows.size > 2 && cols.size > 2) return 'だいだいの わの あたり';
+      if (rows.size > 2 && cols.size > 2) return 'オレンジの輪のあたり';
       if (rows.size <= cols.size) cols.clear();
       else rows.clear();
     }
@@ -476,7 +476,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     hintsUsed++;
     curHint = h;
     hintStage = h.kind === 'move' && h.rule >= 0 && (h.cells.length || h.lines.length) ? 1 : 2;
-    if (h.kind === 'move') setMsg(hintStage === 1 ? `手筋「${h.name}」― ${rangeText(h)}を 見てみよう（だいだいの わ）。もう 一度 おすと 答え` : `${h.name} ― ${h.text}`, true);
+    if (h.kind === 'move') setMsg(hintStage === 1 ? `手筋「${h.name}」― ${rangeText(h)}を見てみよう（オレンジの輪）。もう一度押すと答え` : `${h.name} ― ${h.text}`, true);
     else setMsg(h.text, true);
     drawHint();
     persist();

@@ -135,5 +135,5 @@ export function heroHtml(): string {
   boat(150, 126, 2, 52, 0.5, 1);
   boat(48, 196, 1, 52, 1, 2);
   boat(170, 232, 1, 40, 1.5, 3);
-  return `<div class="hero" role="img" aria-label="海に うかぶ 猫の ふねの 絵"><svg class="hero-svg" viewBox="0 0 300 300">${o}</svg></div>`;
+  return `<div class="hero" role="img" aria-label="海にうかぶ猫の船の絵"><svg class="hero-svg" viewBox="0 0 300 300">${o}</svg></div>`;
 }
