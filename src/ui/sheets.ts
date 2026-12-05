@@ -34,14 +34,8 @@ export function openHelpSheet(kinds = 'wseb'): void {
   if (kinds.includes('x')) items.push(cell(pieceSvg('rock'), 'いわ', 'おけない'));
   if (kinds.includes('d')) items.push(cell(pieceSvg('label'), '数字', 'その 長さ'));
   openSheet(
-    `<h2 class="sheet-title">遊びかた</h2>
-     <ul class="help-list">
-       <li><b>数字</b> = その 行・列の ふねの マスの 数。</li>
-       <li>ふねは <b>まっすぐ</b>。ななめも ふくめて <b>ふれない</b>。</li>
-       <li>「ふね」「みず」を 切りかえて、<b>タップ</b>か <b>なぞる</b>。</li>
-     </ul>
-     ${demoSvg()}
-     <div class="lg-grid" style="grid-template-columns:repeat(${items.length > 4 ? 3 : items.length}, minmax(0, 1fr))">${items.join('')}</div>
+    `<h2 class="sheet-title">遊び方</h2>
+     <ul class="help-list" style="list-style:none;padding-left:0"><li>数字はその行・列にある船のマスの数。船は直線で、斜めを含めて他の船と接しません。</li></ul>
      <button class="sheet-btn sheet-close" type="button">とじる</button>`,
   );
 }
